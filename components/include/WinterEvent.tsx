@@ -16,12 +16,15 @@ export default function WinterEvent() {
         const isWinter = (currentMonth >= 0 && currentMonth <= 2) || currentMonth === 11;
 
         const matchMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const prefersReducedMotion = matchMedia.matches;
-
-        setShouldRenderSnowfall(isWinter && !prefersReducedMotion);
+        const frameId = window.requestAnimationFrame(() => {
+            setShouldRenderSnowfall(isWinter && !matchMedia.matches);
+        });
 
         matchMedia.addEventListener('change', handleMotionChange);
-        return () => matchMedia.removeEventListener('change', handleMotionChange);
+        return () => {
+            window.cancelAnimationFrame(frameId);
+            matchMedia.removeEventListener('change', handleMotionChange);
+        };
     }, []);
 
     if (!shouldRenderSnowfall) return null;

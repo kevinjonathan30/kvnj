@@ -1,6 +1,5 @@
 // Header: Animated header with name, title, intro, and social media links
 import { motion } from 'framer-motion';
-import AnimatedAnchor from './include/AnimatedAnchor';
 import { useLocalization } from '@/hooks/useLocalization';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { slideUpVariants } from '@/lib/animationVariants';

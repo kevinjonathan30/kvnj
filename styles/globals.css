@@ -1,9 +1,7 @@
 /* Global styles for the app */
 @import './fonts.css';
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@config '../tailwind.config.js';
 
 html {
     font-family: var(--font-zen-kaku-gothic-new);

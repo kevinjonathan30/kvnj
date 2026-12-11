@@ -17,7 +17,7 @@ export default async function handler(_req: NextApiRequest, res: NextApiResponse
         const xml = await response.text();
         const feed = await parser.parseString(xml);
         res.status(200).json(feed.items);
-    } catch (error) {
+    } catch {
         res.status(500).json({ error: 'Failed to fetch RSS feed' });
     }
 }
