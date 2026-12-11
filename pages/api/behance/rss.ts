@@ -1,9 +1,19 @@
 // API route: Fetches and parses Behance RSS feed
 import Parser from 'rss-parser';
+import type { NextApiRequest, NextApiResponse } from 'next';
 
-const parser = new Parser();
+interface BehanceItem {
+  title?: string;
+  link?: string;
+  content?: string;
+}
 
-export default async function handler(req, res) {
+const parser = new Parser<BehanceItem>();
+
+export default async function handler(
+  _req: NextApiRequest,
+  res: NextApiResponse<BehanceItem[] | { error: string }>
+) {
   const rssUrl = 'https://www.behance.net/feeds/user?username=kevinjonathan3010';
   try {
     const response = await fetch(rssUrl);

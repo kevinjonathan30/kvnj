@@ -1,9 +1,10 @@
-/** @type {import('next').NextConfig} */
+import type { NextConfig } from 'next';
+
 const nextConfig = {
   reactStrictMode: true,
   images: {
     domains: ['mir-s3-cdn-cf.behance.net'],
   },
-}
+} satisfies NextConfig;
 
-module.exports = nextConfig
+export default nextConfig;

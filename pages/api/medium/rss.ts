@@ -1,9 +1,19 @@
 // API route: Fetches and parses Medium RSS feed
 import Parser from 'rss-parser';
+import type { NextApiRequest, NextApiResponse } from 'next';
 
-const parser = new Parser();
+interface MediumItem {
+  title?: string;
+  link?: string;
+  pubDate?: string;
+}
 
-export default async function handler(req, res) {
+const parser = new Parser<MediumItem>();
+
+export default async function handler(
+  _req: NextApiRequest,
+  res: NextApiResponse<MediumItem[] | { error: string }>
+) {
   const rssUrl = 'https://kevin-writes.medium.com/feed';
   try {
     const response = await fetch(rssUrl);

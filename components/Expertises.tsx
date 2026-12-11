@@ -1,6 +1,4 @@
 // Services: Displays service cards with animation
-import { useContext } from 'react';
-import AppContext from '@/context/AppContext';
 import { motion } from 'framer-motion';
 import ServiceCard from './include/ServiceCard';
 import { FaCode, FaGraduationCap, FaPalette } from 'react-icons/fa';
@@ -10,7 +8,6 @@ import { slideUpVariants } from '@/lib/animationVariants';
 
 export default function Expertises() {
     const { ref, controls } = useScrollAnimation();
-    const context = useContext(AppContext);
     const l = useLocalization();
 
     return (

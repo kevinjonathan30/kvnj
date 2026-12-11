@@ -1,19 +1,19 @@
 // Navigation: Animated navigation bar with menu, dark mode, and language toggle
-import { useState, useContext } from 'react';
+import { useState } from 'react';
 import { motion, useAnimation } from 'framer-motion';
 import { FaSun, FaMoon } from "react-icons/fa";
 import { RiMenu4Fill } from 'react-icons/ri';
 import { IoClose } from 'react-icons/io5';
 import { TbLanguageHiragana } from "react-icons/tb";
 import Button from './include/Button';
-import AppContext from '@/context/AppContext';
+import { useAppContext } from '@/context/AppContext';
 import AnimatedAnchor from './include/AnimatedAnchor';
 import { useLocalization } from '@/hooks/useLocalization';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { slideUpVariants } from '@/lib/animationVariants';
 
 export default function Navigation() {
-    const context = useContext(AppContext);
+    const context = useAppContext();
     const [menuOpen, setMenuOpen] = useState(false);
     const { ref, controls } = useScrollAnimation();
     const menuControls = useAnimation();

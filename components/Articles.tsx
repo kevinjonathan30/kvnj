@@ -4,9 +4,14 @@ import AnimatedAnchor from './include/AnimatedAnchor';
 import Button from './include/Button';
 import { useLocalization } from '@/hooks/useLocalization';
 
+interface Article {
+    title: string;
+    link: string;
+    pubDate: string;
+}
 
 export default function Articles() {
-    const [items, setItems] = useState([]);
+    const [items, setItems] = useState<Article[]>([]);
     const [loading, setLoading] = useState(true);
     const l = useLocalization();
 
@@ -19,13 +24,12 @@ export default function Articles() {
                 // Fetch Medium articles
                 const mediumRes = await fetch('/api/medium/rss', { signal });
                 if (!mediumRes.ok) throw new Error('Network response was not ok');
-                const mediumData = await mediumRes.json();
+                const mediumData: Article[] = await mediumRes.json();
                 const allArticles = mediumData.map(item => ({
-                    source: 'medium',
                     title: item.title,
                     link: item.link,
                     pubDate: item.pubDate,
-                })).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+                })).sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));
                 setItems(allArticles);
             } catch (error) {
                 console.error('Failed to fetch data:', error);
@@ -72,7 +76,7 @@ export default function Articles() {
     );
 }
 
-function formatDate(date) {
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+function formatDate(date: string) {
+    const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
     return new Date(date).toLocaleDateString([], options);
 }

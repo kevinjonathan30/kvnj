@@ -21,8 +21,8 @@ export default function ProfilePicture() {
             <div className="relative mx-auto bg-teal-100 w-64 h-48 overflow-hidden md:h-60 md:w-72 border-2 border-black">
                 <Image
                     src={profile}
-                    layout="fill"
-                    objectFit="cover"
+                    fill
+                    style={{ objectFit: 'cover' }}
                     alt="profile"
                     placeholder="blur"
                 />

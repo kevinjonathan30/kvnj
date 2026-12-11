@@ -2,7 +2,13 @@ import Image from 'next/image';
 import AnimatedAnchor from './AnimatedAnchor';
 
 // AnchorImage: An animated anchor wrapping a responsive image
-export default function AnchorImage({ href, src, alt }) {
+interface AnchorImageProps {
+    href: string;
+    src: string;
+    alt: string;
+}
+
+export default function AnchorImage({ href, src, alt }: AnchorImageProps) {
     return (
         <AnimatedAnchor href={href} hoverEffect={false}>
             <Image

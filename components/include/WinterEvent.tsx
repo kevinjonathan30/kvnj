@@ -6,7 +6,7 @@ export default function WinterEvent() {
     const [shouldRenderSnowfall, setShouldRenderSnowfall] = useState(false);
 
     // Toggle snowfall based on reduced motion preference
-    const handleMotionChange = (e) => {
+    const handleMotionChange = (e: MediaQueryListEvent) => {
         setShouldRenderSnowfall(!e.matches);
     };
 

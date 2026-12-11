@@ -6,8 +6,14 @@ import { useLocalization } from '@/hooks/useLocalization';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { slideUpVariants } from '@/lib/animationVariants';
 
+interface PortfolioItem {
+    href: string;
+    src: string;
+    alt: string;
+}
+
 export default function Portfolio() {
-    const [items, setItems] = useState([]);
+    const [items, setItems] = useState<PortfolioItem[]>([]);
     const [loading, setLoading] = useState(true);
     const [allLoaded, setAllLoaded] = useState(false);
     const { ref, controls } = useScrollAnimation();
@@ -21,11 +27,11 @@ export default function Portfolio() {
             try {
                 const response = await fetch('/api/behance/rss', { signal });
                 if (!response.ok) throw new Error('Network response was not ok');
-                const rssItems = await response.json();
+                const rssItems: { link: string; title: string; content?: string }[] = await response.json();
                 const imgRegex = /<img[^>]+src=['"]([^'"]+)['"]/;
                 const processedItems = rssItems
-                    .map(item => {
-                        const match = imgRegex.exec(item.content);
+                    .map((item): PortfolioItem | null => {
+                        const match = item.content ? imgRegex.exec(item.content) : null;
                         if (match) {
                             return {
                                 href: item.link,
@@ -35,7 +41,7 @@ export default function Portfolio() {
                         }
                         return null;
                     })
-                    .filter(Boolean);
+                    .filter((item): item is PortfolioItem => item !== null);
                 setItems(processedItems);
             } catch (error) {
                 console.error('Failed to fetch data:', error);
@@ -50,7 +56,7 @@ export default function Portfolio() {
 
     useEffect(() => {
         const imagePromises = items.map(item => {
-            return new Promise((resolve, reject) => {
+            return new Promise<void>((resolve, reject) => {
                 const img = new window.Image();
                 img.onload = () => resolve();
                 img.onerror = () => reject();

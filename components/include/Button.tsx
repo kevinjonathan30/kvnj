@@ -1,17 +1,19 @@
 import AnimatedAnchor from './AnimatedAnchor';
+import type { MouseEventHandler, ReactNode } from 'react';
 
 /**
  * Polymorphic Button/Link Component
  * Renders as a button when onClick is provided, as a link when href is provided
- * @param {Object} props
- * @param {React.ReactNode} props.children - Content inside button
- * @param {Function} props.onClick - Click handler (renders as button element)
- * @param {string} props.href - URL for link (renders as link element)
- * @param {boolean} props.openInNewTab - Open link in new tab (default: true)
- * @param {string} props.className - Additional CSS classes
- * @param {boolean} props.useStyle - Apply default styling (default: true)
- * @returns {React.ReactElement}
  */
+interface ButtonProps {
+  children: ReactNode;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
+  href?: string;
+  openInNewTab?: boolean;
+  className?: string;
+  useStyle?: boolean;
+}
+
 export default function Button({
   children,
   onClick,
@@ -19,7 +21,7 @@ export default function Button({
   openInNewTab = true,
   className,
   useStyle = true,
-}) {
+}: ButtonProps) {
   const styledClass = useStyle
     ? 'bg-blue-500 dark:bg-blue-400 text-white dark:text-black font-semibold px-4 py-2 rounded-3xl'
     : 'text-black dark:text-white font-semibold px-4 py-2';
