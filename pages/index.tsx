@@ -4,10 +4,10 @@ import Expertises from '@/components/Expertises';
 import MainWrapper from '@/components/include/MainWrapper';
 
 export default function Home() {
-  return (
-    <MainWrapper>
-      <Header />
-      <Expertises />
-    </MainWrapper>
-  );
+    return (
+        <MainWrapper>
+            <Header />
+            <Expertises />
+        </MainWrapper>
+    );
 }

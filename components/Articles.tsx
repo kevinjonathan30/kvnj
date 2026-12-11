@@ -25,11 +25,13 @@ export default function Articles() {
                 const mediumRes = await fetch('/api/medium/rss', { signal });
                 if (!mediumRes.ok) throw new Error('Network response was not ok');
                 const mediumData: Article[] = await mediumRes.json();
-                const allArticles = mediumData.map(item => ({
-                    title: item.title,
-                    link: item.link,
-                    pubDate: item.pubDate,
-                })).sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));
+                const allArticles = mediumData
+                    .map((item) => ({
+                        title: item.title,
+                        link: item.link,
+                        pubDate: item.pubDate,
+                    }))
+                    .sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));
                 setItems(allArticles);
             } catch (error) {
                 console.error('Failed to fetch data:', error);
@@ -49,14 +51,18 @@ export default function Articles() {
                 {loading ? (
                     <div className="flex items-center justify-center mb-8">
                         <div className="mr-4">
-                            <p className="text-md md:text-lg py-2 leading-8 text-gray-800 dark:text-gray-200">{l.loadingMessage}</p>
+                            <p className="text-md md:text-lg py-2 leading-8 text-gray-800 dark:text-gray-200">
+                                {l.loadingMessage}
+                            </p>
                         </div>
                     </div>
                 ) : (
                     <ul className="mb-8 pt-4 text-center">
                         {items.map((item, index) => (
                             <li key={index} className="mb-4">
-                                <p className="text-sm md:text-base font-medium pt-2 dark:text-white">{formatDate(item.pubDate)}</p>
+                                <p className="text-sm md:text-base font-medium pt-2 dark:text-white">
+                                    {formatDate(item.pubDate)}
+                                </p>
                                 <div className="flex justify-center">
                                     <AnimatedAnchor href={item.link}>
                                         <h3 className="text-lg md:text-xl font-medium pb-2 text-blue-700 dark:text-blue-400">

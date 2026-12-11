@@ -2,5 +2,5 @@
 // This file is kept for backward compatibility if needed
 
 export const zenKakuGothicNew = {
-  variable: '--font-zen-kaku-gothic-new',
-}
+    variable: '--font-zen-kaku-gothic-new',
+};

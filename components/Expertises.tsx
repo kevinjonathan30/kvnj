@@ -32,7 +32,9 @@ export default function Expertises() {
                 transition={{ duration: 0.5, delay: 0.2 }}
             >
                 <ServiceCard
-                    icon={<FaPalette className="mx-auto p-2 cursor-pointer bg-blue-500 dark:bg-blue-400 text-white dark:text-black text-5xl rounded-lg" />}
+                    icon={
+                        <FaPalette className="mx-auto p-2 cursor-pointer bg-blue-500 dark:bg-blue-400 text-white dark:text-black text-5xl rounded-lg" />
+                    }
                     title={l.expertiseUiUxDesignTitle}
                     description={l.expertiseUiUxDesignDescription}
                     topicTitle={l.expertiseUiUxDesignTopicsTitle}
@@ -40,7 +42,9 @@ export default function Expertises() {
                     href="https://www.behance.net/kevinjonathan3010"
                 />
                 <ServiceCard
-                    icon={<FaCode className="mx-auto p-2 cursor-pointer bg-blue-500 dark:bg-blue-400 text-white dark:text-black text-5xl rounded-lg" />}
+                    icon={
+                        <FaCode className="mx-auto p-2 cursor-pointer bg-blue-500 dark:bg-blue-400 text-white dark:text-black text-5xl rounded-lg" />
+                    }
                     title={l.expertiseSoftwareDevelopmentTitle}
                     description={l.expertiseSoftwareDevelopmentDescription}
                     topicTitle={l.expertiseSoftwareDevelopmentTopicsTitle}
@@ -48,7 +52,9 @@ export default function Expertises() {
                     href="https://github.com/kevinjonathan30"
                 />
                 <ServiceCard
-                    icon={<FaGraduationCap className="mx-auto p-2 cursor-pointer bg-blue-500 dark:bg-blue-400 text-white dark:text-black text-5xl rounded-lg" />}
+                    icon={
+                        <FaGraduationCap className="mx-auto p-2 cursor-pointer bg-blue-500 dark:bg-blue-400 text-white dark:text-black text-5xl rounded-lg" />
+                    }
                     title={l.expertiseStudentTutoringTitle}
                     description={l.expertiseStudentTutoringDescription}
                     topicTitle={l.expertiseStudentTutoringTopicsTitle}

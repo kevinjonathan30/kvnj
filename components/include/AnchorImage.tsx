@@ -27,7 +27,8 @@ export default function AnchorImage({ href, src, alt }: AnchorImageProps) {
                     fill
                     sizes="(min-width: 1024px) 33vw, 100vw"
                     onLoad={() => setLoadedSrc(src)}
-                />            </div>
+                />{' '}
+            </div>
         </AnimatedAnchor>
     );
 }
