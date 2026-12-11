@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Image from 'next/image';
 import AnimatedAnchor from './AnimatedAnchor';
 
@@ -9,17 +10,24 @@ interface AnchorImageProps {
 }
 
 export default function AnchorImage({ href, src, alt }: AnchorImageProps) {
+    const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+    const isLoaded = loadedSrc === src;
+
     return (
         <AnimatedAnchor href={href} hoverEffect={false}>
-            <Image
-                src={src}
-                alt={alt}
-                className="object-cover border-2 rounded-lg hover:border-blue-400 transition-colors duration-300"
-                width={0}
-                height={0}
-                sizes="100vw"
-                style={{ width: '100%', height: '100%' }}
-            />
+            <div className="relative aspect-video w-full bg-white dark:bg-black">
+                <div
+                    aria-hidden="true"
+                    className={`absolute inset-0 rounded-lg bg-white transition-opacity duration-300 dark:bg-black motion-safe:animate-pulse ${isLoaded ? 'opacity-0' : 'opacity-100'}`}
+                />
+                <Image
+                    src={src}
+                    alt={alt}
+                    className={`object-cover border-2 rounded-lg transition-all duration-500 motion-reduce:transition-none hover:border-blue-400 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, 100vw"
+                    onLoad={() => setLoadedSrc(src)}
+                />            </div>
         </AnimatedAnchor>
     );
 }

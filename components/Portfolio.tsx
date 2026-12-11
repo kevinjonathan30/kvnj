@@ -44,9 +44,13 @@ export default function Portfolio() {
                     .filter((item): item is PortfolioItem => item !== null);
                 setItems(processedItems);
             } catch (error) {
-                console.error('Failed to fetch data:', error);
+                if (!signal.aborted) {
+                    console.error('Failed to fetch data:', error);
+                }
             } finally {
-                setLoading(false);
+                if (!signal.aborted) {
+                    setLoading(false);
+                }
             }
         }
 
@@ -95,10 +99,10 @@ export default function Portfolio() {
                 transition={{ duration: 0.5, delay: 0.1 }}
             >
                 <h3 className="text-3xl py-1 dark:text-white">{l.portfolioTitle}</h3>
-                <p className="text-md md:text-lg py-2 leading-8 text-gray-800 dark:text-gray-200">
+                <p className="text-md md:text-lg py-2 leading-8 text-black dark:text-white">
                     {l.portfolioIntro1}
                 </p>
-                <p className="text-md md:text-lg py-2 leading-8 text-gray-800 dark:text-gray-200">
+                <p className="text-md md:text-lg py-2 leading-8 text-black dark:text-white">
                     {l.portfolioIntro2}
                 </p>
             </motion.div>
