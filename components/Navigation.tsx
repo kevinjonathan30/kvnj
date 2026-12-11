@@ -86,12 +86,12 @@ export default function Navigation() {
                 type="button"
                 aria-label={l.menuClose}
                 disabled={!menuOpen}
-                className="fixed inset-0 z-10 appearance-none border-0 p-0 bg-black bg-opacity-50 transition-opacity duration-300 ease-in-out"
+                className="fixed inset-0 z-10 appearance-none border-0 p-0 bg-black/50 transition-opacity duration-300 ease-in-out"
                 style={{ opacity: menuOpen ? '0.95' : '0', pointerEvents: menuOpen ? 'auto' : 'none' }}
                 onClick={closeMenu}
             />
             <motion.div
-                className={`fixed inset-y-0 right-0 z-50 w-full bg-white dark:bg-black text-white transform transition-colors duration-500 ease-in-out ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+                className={`fixed inset-y-0 right-0 z-40 w-full bg-white dark:bg-black text-white transform transition-colors duration-500 ease-in-out ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
                 initial="hidden"
                 animate={menuControls}
                 variants={slideUpVariants}

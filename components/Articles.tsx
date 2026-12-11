@@ -34,9 +34,13 @@ export default function Articles() {
                     .sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));
                 setItems(allArticles);
             } catch (error) {
-                console.error('Failed to fetch data:', error);
+                if (!signal.aborted) {
+                    console.error('Failed to fetch data:', error);
+                }
             } finally {
-                setLoading(false);
+                if (!signal.aborted) {
+                    setLoading(false);
+                }
             }
         }
 
