@@ -14,7 +14,7 @@
   "dependencies": {
     "@vercel/analytics": "^1.6.1",
     "@vercel/speed-insights": "^2.1.0",
-    "eslint-config-next": "^14.2.13",
+    "eslint-config-next": "^16.5.1",
     "framer-motion": "^14.14.0",
     "isomorphic-unfetch": "^4.0.2",
     "next": "^16.4.6",
