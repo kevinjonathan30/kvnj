@@ -17,7 +17,7 @@
     "eslint-config-next": "^14.2.13",
     "framer-motion": "^14.14.0",
     "isomorphic-unfetch": "^4.0.2",
-    "next": "^16.4.6",
+    "next": "^16.5.1",
     "nextjs-progressbar": "^0.0.16",
     "nprogress": "^0.2.0",
     "react": "^19.3.1",
