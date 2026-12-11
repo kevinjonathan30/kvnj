@@ -22,7 +22,9 @@ export default function App({ Component, pageProps }: AppProps) {
             setDarkMode(e.matches);
         };
         const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        setDarkMode(darkModeMediaQuery.matches);
+        const frameId = window.requestAnimationFrame(() => {
+            setDarkMode(darkModeMediaQuery.matches);
+        });
         darkModeMediaQuery.addEventListener('change', updateDarkMode);
 
         const updateLanguage = () => {
@@ -36,6 +38,7 @@ export default function App({ Component, pageProps }: AppProps) {
         const timer = setTimeout(() => setLoading(false), 1300);
 
         return () => {
+            window.cancelAnimationFrame(frameId);
             darkModeMediaQuery.removeEventListener('change', updateDarkMode);
             window.removeEventListener('languagechange', updateLanguage);
             clearTimeout(timer);
