@@ -1,18 +1,23 @@
 // MainWrapper: Layout wrapper with navigation, footer, and animated back-to-home button
-import { useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useRouter } from 'next/router';
 import { motion } from 'framer-motion';
-import AppContext from '@/context/AppContext';
+import { useAppContext } from '@/context/AppContext';
 import Button from '@/components/include/Button';
 import Footer from '@/components/Footer';
 import Navigation from '../Navigation';
 import { useLocalization } from '@/hooks/useLocalization';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
-export default function MainWrapper({ children }) {
-  const context = useContext(AppContext);
+interface MainWrapperProps {
+  children: ReactNode;
+}
+
+export default function MainWrapper({ children }: MainWrapperProps) {
+  const context = useAppContext();
   const router = useRouter();
-  const [path, setPath] = useState(null);
+  const [path, setPath] = useState<string | null>(null);
   const l = useLocalization();
   const { ref, controls } = useScrollAnimation();
 

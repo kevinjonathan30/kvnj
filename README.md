@@ -18,6 +18,7 @@ A live demo of the website can be found [here](https://kevin-jonathan.vercel.app
 
 - [Next.js](https://nextjs.org/) — React framework for server-side rendering and static site generation  
 - [React](https://reactjs.org/) — JavaScript library for building user interfaces  
+- [TypeScript](https://www.typescriptlang.org/) — Typed language for the application code
 - [TailwindCSS](https://tailwindcss.com/) — Utility-first CSS framework for rapid UI development  
 - [Framer Motion](https://www.framer.com/motion/) — Animation library for React  
 - [React Intersection Observer](https://github.com/thebuilder/react-intersection-observer) — React hook to track element visibility  
@@ -33,7 +34,7 @@ To run this project locally, follow these steps:
 - To build the project for production, run `npm run build` and `npm run start`.
 
 ## Configuration
-Some parts of the website can be configured by editing the config.js file, including the website's title, description, and social media links.
+The application is written in TypeScript. Run `npm run typecheck` to check types. Next.js settings are in `next.config.ts`. The Tailwind CSS and PostCSS configs remain JavaScript because the installed toolchain uses JavaScript config loaders.
 
 ## Credits
 This website was created by Kevin Jonathan using [Next.js](https://nextjs.org/) and [TailwindCSS](https://tailwindcss.com/).

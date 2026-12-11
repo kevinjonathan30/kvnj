@@ -1,7 +1,17 @@
 // ServiceCard: Displays a service with icon, title, description, and topics
 import AnimatedAnchor from './AnimatedAnchor';
+import type { ReactNode } from 'react';
 
-export default function ServiceCard({ icon, title, description, topicTitle, topics, href }) {
+interface ServiceCardProps {
+    icon: ReactNode;
+    title: string;
+    description: string;
+    topicTitle: string;
+    topics: string[];
+    href: string;
+}
+
+export default function ServiceCard({ icon, title, description, topicTitle, topics, href }: ServiceCardProps) {
     return (
         <div className="lg:basis-0 lg:flex-grow w-full">
             <AnimatedAnchor href={href} hoverEffect={false}>

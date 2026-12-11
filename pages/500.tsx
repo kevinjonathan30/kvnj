@@ -1,10 +1,9 @@
 import MainWrapper from '@/components/include/MainWrapper';
-import { useContext } from 'react';
-import AppContext from '@/context/AppContext';
+import { useAppContext } from '@/context/AppContext';
 import localization from '@/public/localization/localization.json';
 
 export default function InternalServerError500() {
-    const context = useContext(AppContext);
+    const context = useAppContext();
     const l = localization[context.language];
 
     return (
