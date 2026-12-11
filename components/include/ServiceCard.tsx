@@ -16,9 +16,7 @@ export default function ServiceCard({ icon, title, description, topicTitle, topi
         <div className="lg:basis-0 lg:flex-grow w-full">
             <AnimatedAnchor href={href} hoverEffect={false}>
                 <div className="text-center border-2 p-10 my-10 bg-white dark:bg-black rounded-lg hover:border-blue-400 transition-colors duration-300">
-                    <div>
-                        {icon}
-                    </div>
+                    <div>{icon}</div>
                     <h3 className="text-lg font-medium pt-8 pb-2 dark:text-gray-300">{title}</h3>
                     <p className="py-2 dark:text-gray-300">{description}</p>
                     {topics && topics.length > 0 && (

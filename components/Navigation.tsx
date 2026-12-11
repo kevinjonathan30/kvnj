@@ -1,10 +1,10 @@
 // Navigation: Animated navigation bar with menu, dark mode, and language toggle
 import { useState } from 'react';
 import { motion, useAnimation } from 'framer-motion';
-import { FaSun, FaMoon } from "react-icons/fa";
+import { FaSun, FaMoon } from 'react-icons/fa';
 import { RiMenu4Fill } from 'react-icons/ri';
 import { IoClose } from 'react-icons/io5';
-import { TbLanguageHiragana } from "react-icons/tb";
+import { TbLanguageHiragana } from 'react-icons/tb';
 import Button from './include/Button';
 import { useAppContext } from '@/context/AppContext';
 import AnimatedAnchor from './include/AnimatedAnchor';
@@ -75,7 +75,7 @@ export default function Navigation() {
                         <Button
                             onClick={() => context.setLanguage(context.language === 'en' ? 'ja' : 'en')}
                             useStyle={false}
-                        >    
+                        >
                             <TbLanguageHiragana className="p-2 cursor-pointer bg-blue-500 dark:bg-blue-400 text-white dark:text-black text-5xl rounded-lg" />
                         </Button>
                     </li>
@@ -107,7 +107,11 @@ export default function Navigation() {
                             variants={slideUpVariants}
                             transition={{ duration: 0.5, delay: 0.2 }}
                         >
-                            <AnimatedAnchor className="text-2xl text-gray-900 dark:text-blue-100" href="/portfolio/" openInNewTab={false}>
+                            <AnimatedAnchor
+                                className="text-2xl text-gray-900 dark:text-blue-100"
+                                href="/portfolio/"
+                                openInNewTab={false}
+                            >
                                 {l.menuPortfolio}
                             </AnimatedAnchor>
                         </motion.li>
@@ -118,7 +122,11 @@ export default function Navigation() {
                             variants={slideUpVariants}
                             transition={{ duration: 0.5, delay: 0.4 }}
                         >
-                            <AnimatedAnchor className="text-2xl text-gray-900 dark:text-blue-100" href="/articles/" openInNewTab={false}>
+                            <AnimatedAnchor
+                                className="text-2xl text-gray-900 dark:text-blue-100"
+                                href="/articles/"
+                                openInNewTab={false}
+                            >
                                 {l.menuArticles}
                             </AnimatedAnchor>
                         </motion.li>

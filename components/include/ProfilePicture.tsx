@@ -19,13 +19,7 @@ export default function ProfilePicture() {
 
             {/* Profile image */}
             <div className="relative mx-auto bg-teal-100 w-64 h-48 overflow-hidden md:h-60 md:w-72 border-2 border-black">
-                <Image
-                    src={profile}
-                    fill
-                    style={{ objectFit: 'cover' }}
-                    alt="profile"
-                    placeholder="blur"
-                />
+                <Image src={profile} fill style={{ objectFit: 'cover' }} alt="profile" placeholder="blur" />
             </div>
 
             {/* Bottom bar with YouTube navigation */}

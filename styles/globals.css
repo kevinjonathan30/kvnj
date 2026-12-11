@@ -6,38 +6,38 @@
 @tailwind utilities;
 
 html {
-  font-family: var(--font-zen-kaku-gothic-new);
+    font-family: var(--font-zen-kaku-gothic-new);
 }
 
 * {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-  -webkit-font-smoothing: antialiased;
-  transition: background-color 0.5s ease;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.5s ease;
 }
 
 html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
+    max-width: 100vw;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+    color: inherit;
+    text-decoration: none;
 }
 
 /* Custom scrollbar styles */
 ::-webkit-scrollbar {
-  width: 0.5rem;
+    width: 0.5rem;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgb(96, 165, 250);
+    background: rgb(96, 165, 250);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(96, 165, 250, 0.8);
+    background: rgba(96, 165, 250, 0.8);
 }
