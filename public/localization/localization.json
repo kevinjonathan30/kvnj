@@ -2,6 +2,7 @@
   "en": {
     "menuPortfolio": "Portfolio",
     "menuArticles": "Articles",
+    "menuClose": "Close menu",
     "portfolioTitle": "My Portfolio",
     "portfolioIntro1": "I work as a software engineer and do freelance UI/UX design.",
     "portfolioIntro2": "Here are some of the projects I have worked on.",
@@ -36,6 +37,7 @@
   "ja": {
     "menuPortfolio": "ポートフォリオ",
     "menuArticles": "記事",
+    "menuClose": "メニューを閉じる",
     "portfolioTitle": "ポートフォリオ",
     "portfolioIntro1": "ソフトウェアエンジニアとして働き、UI/UXデザインのフリーランスもしています。",
     "portfolioIntro2": "これまでに取り組んだプロジェクトの一覧です。",

@@ -82,57 +82,61 @@ export default function Navigation() {
                 </ul>
             </motion.div>
 
-            <div
-                className="fixed inset-0 z-10 bg-black bg-opacity-50 transition-opacity duration-300 ease-in-out"
+            <button
+                type="button"
+                aria-label={l.menuClose}
+                disabled={!menuOpen}
+                className="fixed inset-0 z-10 appearance-none border-0 p-0 bg-black/50 transition-opacity duration-300 ease-in-out"
                 style={{ opacity: menuOpen ? '0.95' : '0', pointerEvents: menuOpen ? 'auto' : 'none' }}
                 onClick={closeMenu}
+            />
+            <motion.div
+                className={`fixed inset-y-0 right-0 z-40 w-full bg-white dark:bg-black text-white transform transition-colors duration-500 ease-in-out ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+                initial="hidden"
+                animate={menuControls}
+                variants={slideUpVariants}
+                transition={{ duration: 0.5 }}
+                inert={!menuOpen}
+                onClick={closeMenu}
             >
-                <motion.div
-                    className={`fixed inset-y-0 right-0 z-50 w-full bg-white dark:bg-black text-white transform transition-colors duration-500 ease-in-out ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
-                    initial="hidden"
-                    animate={menuControls}
-                    variants={slideUpVariants}
-                    transition={{ duration: 0.5 }}
-                >
-                    <ul className="text-center mt-12">
-                        <li className="mb-12">
-                            <AnimatedAnchor href="./" openInNewTab={false}>
-                                <h1 className="text-4xl font-bold text-gray-900 dark:text-blue-50">KVNJ</h1>
-                            </AnimatedAnchor>
-                        </li>
-                        <motion.li
-                            className="mb-8"
-                            initial="hidden"
-                            animate={menuControls}
-                            variants={slideUpVariants}
-                            transition={{ duration: 0.5, delay: 0.2 }}
+                <ul className="text-center mt-12">
+                    <li className="mb-12">
+                        <AnimatedAnchor href="./" openInNewTab={false}>
+                            <h1 className="text-4xl font-bold text-gray-900 dark:text-blue-50">KVNJ</h1>
+                        </AnimatedAnchor>
+                    </li>
+                    <motion.li
+                        className="mb-8"
+                        initial="hidden"
+                        animate={menuControls}
+                        variants={slideUpVariants}
+                        transition={{ duration: 0.5, delay: 0.2 }}
+                    >
+                        <AnimatedAnchor
+                            className="text-2xl text-gray-900 dark:text-blue-100"
+                            href="/portfolio/"
+                            openInNewTab={false}
                         >
-                            <AnimatedAnchor
-                                className="text-2xl text-gray-900 dark:text-blue-100"
-                                href="/portfolio/"
-                                openInNewTab={false}
-                            >
-                                {l.menuPortfolio}
-                            </AnimatedAnchor>
-                        </motion.li>
-                        <motion.li
-                            className="mb-8"
-                            initial="hidden"
-                            animate={menuControls}
-                            variants={slideUpVariants}
-                            transition={{ duration: 0.5, delay: 0.4 }}
+                            {l.menuPortfolio}
+                        </AnimatedAnchor>
+                    </motion.li>
+                    <motion.li
+                        className="mb-8"
+                        initial="hidden"
+                        animate={menuControls}
+                        variants={slideUpVariants}
+                        transition={{ duration: 0.5, delay: 0.4 }}
+                    >
+                        <AnimatedAnchor
+                            className="text-2xl text-gray-900 dark:text-blue-100"
+                            href="/articles/"
+                            openInNewTab={false}
                         >
-                            <AnimatedAnchor
-                                className="text-2xl text-gray-900 dark:text-blue-100"
-                                href="/articles/"
-                                openInNewTab={false}
-                            >
-                                {l.menuArticles}
-                            </AnimatedAnchor>
-                        </motion.li>
-                    </ul>
-                </motion.div>
-            </div>
+                            {l.menuArticles}
+                        </AnimatedAnchor>
+                    </motion.li>
+                </ul>
+            </motion.div>
         </>
     );
 }
